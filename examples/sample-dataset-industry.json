@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "lastUpdated": "2099-02-02",
+    "lastChecked": "2099-02-09",
+    "cadence": "격주 자동 갱신",
+    "issuePattern": "^IR-\\d{4}-\\d+$",
+    "markets": [
+      { "id": "us", "label": "미국", "flag": "🇺🇸" },
+      { "id": "kr", "label": "한국", "flag": "🇰🇷" }
+    ]
+  },
+  "categories": {
+    "supply":  { "label": "공급망", "slot": "a" },
+    "policy":  { "label": "규제·정책", "slot": "c" }
+  },
+  "notes": [
+    {
+      "id": "ir-2099-2",
+      "issueNo": "IR-2099-2",
+      "title": "[예시] 가상 산업연구원 — 배터리 소재 공급망 재편",
+      "dateLabel": "2099년 2월",
+      "category": "supply",
+      "summary": "가상의 수치 예시다. 보고서는 소재 조달처가 다변화되면서 단일 국가 의존도가 낮아지고 있다고 보며, 전환 비용을 한계로 든다.",
+      "implication": {
+        "direction": "positive",
+        "horizon": "중장기",
+        "thesis": "조달처 다변화는 소재 업체의 신규 수요처 확보로 이어질 수 있다. 다만 효과는 전환 비용을 흡수한 뒤에 나타난다.",
+        "risk": "전환 비용이 예상보다 크면 단기 마진이 눌릴 수 있다."
+      },
+      "watchlist": {
+        "us": [ { "name": "소재 업종(예시)", "reason": "조달처 다변화 수요의 직접 수혜 경로" } ],
+        "kr": []
+      },
+      "sourceUrl": "https://example.org/industry/IR-2099-2"
+    },
+    {
+      "id": "ir-2099-1",
+      "issueNo": "IR-2099-1",
+      "title": "[예시] 가상 산업연구원 — 환경 규제 강화의 비용 전가",
+      "dateLabel": "2099년 1월",
+      "category": "policy",
+      "summary": "가상의 수치 예시다. 규제 강화에 따른 비용이 최종 가격으로 일부만 전가되며, 보고서는 업종별 전가율 차이를 지적한다.",
+      "implication": {
+        "direction": "caution",
+        "horizon": "단기",
+        "thesis": "전가율이 낮은 업종은 규제 시행 구간에서 마진 압박을 받는다. 반대로 규제 대응 설비 공급자는 수요가 늘 수 있다.",
+        "risk": "시행 유예나 보조금이 나오면 마진 압박이 완화된다."
+      },
+      "watchlist": {
+        "us": [],
+        "kr": [ { "name": "규제 대응 설비 업종(예시)", "reason": "규제 시행에 따른 설비 교체 수요" } ]
+      },
+      "sourceUrl": "https://example.org/industry/IR-2099-1"
+    }
+  ]
+}

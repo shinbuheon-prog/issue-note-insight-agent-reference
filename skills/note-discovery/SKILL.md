@@ -6,7 +6,7 @@ description: 연구기관 이슈노트의 신규 발행분을 찾는다. "신규
 # 입력
 | 이름 | 내용 |
 |---|---|
-| `source` | 설정의 기관명·시리즈명·목록 URL·호수 패턴·`exclude_series` |
+| `source` | 설정의 기관명·시리즈명·목록 URL·`issue_pattern`(호수 정규식)·`exclude_series` |
 | `existing` | 데이터 원본의 `issueNo`·`id` 목록 |
 | `mode` | `refresh`(기본) \| `backfill <연도>` \| `add <URL>` |
 

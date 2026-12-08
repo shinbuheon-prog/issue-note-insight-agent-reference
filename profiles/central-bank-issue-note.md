@@ -7,7 +7,7 @@ source:
   institution: "가상 중앙은행 조사국"
   series: "이슈노트"
   list_url: "https://example.org/issue-notes"
-  issue_pattern: "YYYY-N"
+  issue_pattern: "^\\d{4}-\\d+$"
   exclude_series: ["영문 워킹페이퍼"]     # 같은 번호 체계를 쓰지만 이슈노트가 아닌 시리즈
 categories:
   - { id: fx,         label: "환율·대외",        slot: a }
@@ -18,7 +18,10 @@ categories:
   - { id: labor,      label: "고용·노동시장",     slot: f }
   - { id: industry,   label: "산업·신성장동력",   slot: g }
   - { id: demography, label: "인구구조·지역격차", slot: h }
-markets: [kr, us, jp]
+markets:
+  - { id: kr, label: "국내", flag: "🇰🇷" }
+  - { id: us, label: "미국", flag: "🇺🇸" }
+  - { id: jp, label: "일본", flag: "🇯🇵" }
 data:
   store: "<데이터 원본 위치>"
   dashboard: "<게시된 대시보드 주소>"

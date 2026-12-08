@@ -5,12 +5,15 @@
 ## Dataset (데이터 원본)
 ```json
 {
-  "meta": {"lastUpdated": "2099-01-05", "lastChecked": "2099-01-12", "cadence": "주 1회 자동 갱신"},
+  "meta": {"lastUpdated": "2099-01-05", "lastChecked": "2099-01-12", "cadence": "주 1회 자동 갱신",
+           "issuePattern": "^\\d{4}-\\d+$",
+           "markets": [{"id": "kr", "label": "국내", "flag": "🇰🇷"}, {"id": "us", "label": "미국", "flag": "🇺🇸"}]},
   "categories": {"macro": {"label": "거시·대외", "slot": "a"}},
   "notes": [ /* Note[] */ ]
 }
 ```
 - `lastUpdated`: 항목이 실제로 바뀐 날. `lastChecked`: 마지막으로 확인한 날(신규 0건이어도 갱신).
+- `issuePattern`(선택): 호수 형식 정규식, 기본 `^\d{4}-\d+$`. `markets`(선택): 시장 목록이며 **순서가 표시·매칭 순서**, 기본 kr·us·jp. `watchlist`의 키는 `markets`의 id와 정확히 같아야 한다. 재사용 방법은 `docs/reuse-guide.md`.
 - KPI·분포·정렬은 **저장하지 않는다**. 렌더 시 계산한다.
 
 ## Note
@@ -56,5 +59,5 @@
 - `notes[].id`·`issueNo` 유일
 - `category`는 `categories`의 키 또는 `other`
 - `implication.risk`·`thesis` 비어 있지 않음
-- `watchlist`의 모든 항목에 `name`·`reason`
+- `watchlist` 키 = `meta.markets` id, 모든 항목에 `name`·`reason`
 - `sourceUrl`은 `https://`

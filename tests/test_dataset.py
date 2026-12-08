@@ -51,6 +51,33 @@ class ValidateTests(unittest.TestCase):
         self.assertEqual(validate(d), [])
 
 
+class ReuseTests(unittest.TestCase):
+    def test_industry_sample_passes(self):
+        with open(os.path.join(ROOT, "examples", "sample-dataset-industry.json"), encoding="utf-8") as f:
+            self.assertEqual(validate(json.load(f)), [])
+
+    def test_custom_issue_pattern_enforced(self):
+        d = copy.deepcopy(SAMPLE)
+        d["meta"]["issuePattern"] = "^IR-\\d{4}-\\d+$"
+        self.assertTrue(any("issueNo 형식" in e for e in validate(d)))
+
+    def test_markets_keys_must_match(self):
+        d = copy.deepcopy(SAMPLE)
+        d["meta"]["markets"] = [{"id": "us", "label": "미국"}, {"id": "kr", "label": "한국"}]
+        errs = validate(d)
+        self.assertTrue(any("meta.markets에 없는 키" in e for e in errs))
+
+    def test_bad_markets_rejected(self):
+        d = copy.deepcopy(SAMPLE)
+        d["meta"]["markets"] = [{"id": "KR!", "label": "x"}]
+        self.assertTrue(any("meta.markets" in e for e in validate(d)))
+
+    def test_invalid_regex_rejected(self):
+        d = copy.deepcopy(SAMPLE)
+        d["meta"]["issuePattern"] = "("
+        self.assertTrue(any("정규식" in e for e in validate(d)))
+
+
 class BuildTests(unittest.TestCase):
     def test_script_breakout_escaped(self):
         d = copy.deepcopy(SAMPLE)

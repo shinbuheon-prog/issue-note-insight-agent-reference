@@ -56,6 +56,11 @@ ok &= check("adversarial", adversarial(),
             "&& ![...document.querySelectorAll('a[href]')].some(a => /^javascript:/i.test(a.getAttribute('href'))) "
             "&& [...document.querySelectorAll('.topic-tag')].some(t => t.textContent === 'brand-new-category') "
             "&& document.querySelectorAll('.note-card').length === 3")
+industry = json.load(open(os.path.join(ROOT, "examples", "sample-dataset-industry.json"), encoding="utf-8"))
+ok &= check("industry", industry,
+            "document.querySelectorAll('.note-card').length === 2 "
+            "&& [...document.querySelectorAll('.note-card')[0].querySelectorAll('.country-cell')].map(e => e.textContent.trim()).join('|') === '🇺🇸 미국|🇰🇷 한국' "
+            "&& document.body.textContent.includes('미국 → 한국')")
 empty = copy.deepcopy(SAMPLE); empty["notes"] = []
 ok &= check("empty", empty, "!!document.querySelector('.empty-state')")
 sys.exit(0 if ok else 1)

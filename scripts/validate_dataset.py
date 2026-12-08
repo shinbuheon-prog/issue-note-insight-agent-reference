@@ -12,7 +12,8 @@ DIRECTIONS = {"positive", "neutral", "caution"}
 HORIZONS = {"단기", "중장기", "단기·중장기"}
 SLOTS = set("abcdefgh")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-ISSUE = re.compile(r"^\d{4}-\d+$")
+DEFAULT_ISSUE = r"^\d{4}-\d+$"
+DEFAULT_MARKETS = ["kr", "us", "jp"]
 
 
 def _nonempty(v):
@@ -38,6 +39,28 @@ def validate(data):
         if not _nonempty(meta.get("cadence")):
             err("meta.cadence 누락")
 
+    # 재사용 설정: meta.issuePattern(호수 형식 정규식), meta.markets(시장 목록, 순서 = 표시 순서)
+    issue_re = DEFAULT_ISSUE
+    markets = DEFAULT_MARKETS
+    if isinstance(meta, dict):
+        ip = meta.get("issuePattern")
+        if ip is not None:
+            try:
+                re.compile(ip)
+                issue_re = ip
+            except (re.error, TypeError):
+                err("meta.issuePattern이 유효한 정규식이 아님")
+        ms = meta.get("markets")
+        if ms is not None:
+            if (isinstance(ms, list) and ms and all(
+                    isinstance(m, dict) and re.match(r"^[a-z]{2,8}$", str(m.get("id", ""))) and _nonempty(m.get("label"))
+                    for m in ms)):
+                markets = [m["id"] for m in ms]
+                if len(set(markets)) != len(markets):
+                    err("meta.markets의 id가 중복됨")
+            else:
+                err("meta.markets는 {id(소문자 2~8자), label} 객체의 비어 있지 않은 배열이어야 함")
+
     cats = data.get("categories")
     if not isinstance(cats, dict):
         err("categories 누락")
@@ -62,8 +85,8 @@ def validate(data):
         for k in ("id", "issueNo", "title", "dateLabel", "category", "summary", "sourceUrl"):
             if not _nonempty(n.get(k)):
                 err(f"{tag}: {k} 누락")
-        if _nonempty(n.get("issueNo")) and not ISSUE.match(n["issueNo"]):
-            err(f"{tag}: issueNo 형식 오류")
+        if _nonempty(n.get("issueNo")) and not re.match(issue_re, n["issueNo"]):
+            err(f"{tag}: issueNo 형식 오류(패턴 {issue_re})")
         if n.get("id") in seen_id:
             err(f"{tag}: id 중복 {n.get('id')}")
         seen_id.add(n.get("id"))
@@ -95,7 +118,10 @@ def validate(data):
         if not isinstance(wl, dict):
             err(f"{tag}: watchlist 누락")
         else:
-            for m in ("kr", "us", "jp"):
+            extra = set(wl) - set(markets)
+            if extra:
+                err(f"{tag}: watchlist에 meta.markets에 없는 키 {sorted(extra)}")
+            for m in markets:
                 items = wl.get(m)
                 if not isinstance(items, list):
                     err(f"{tag}: watchlist.{m}는 배열이어야 함")

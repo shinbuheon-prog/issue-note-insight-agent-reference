@@ -37,14 +37,17 @@ flowchart LR
 2. `/issue-note backfill <연도>`로 과거 호수를 한 번 수집하고 결과를 확인한다.
 3. 이상이 없으면 `schedules/weekly-monday.md`로 주간 스케줄에 올린다.
 
-### B. 구조만 복제하기
+### B. 다른 출처에 재사용하기
+`profiles/`의 예시를 복사해 기관·시리즈·호수 정규식·카테고리·시장 순서만 바꾸면 됩니다. 스킬 본문은 그대로 씁니다(`docs/reuse-guide.md`).
+
+### C. 구조만 복제하기
 1. 저장소를 템플릿으로 복제하고 `agents/`·`skills/`의 이름·설명을 자기 출처에 맞게 바꾼다.
 2. 환경별 값은 `config/`에만 둔다. 스킬 본문에 기관명·URL을 쓰지 않는다.
 3. `docs/guardrails.md`를 자기 도메인(투자 고지, 시리즈 판별 등)에 맞게 고친다.
 
 ### 검증 도구
 ```bash
-python scripts/validate_dataset.py examples/sample-dataset.json      # 스키마·불변식 검증
+python scripts/validate_dataset.py examples/sample-dataset.json examples/sample-dataset-industry.json   # 스키마·불변식 검증
 python scripts/build_dashboard.py examples/sample-dataset.json out.html   # 검증 후 대시보드 생성
 python -m unittest discover -s tests -p "test_*.py"                  # 단위 테스트
 python tests/render_check.py                                         # (선택) 헤드리스 렌더 검사, playwright 필요
@@ -59,6 +62,7 @@ python tests/render_check.py                                         # (선택) 
 | `agents/` | 오케스트레이터·탐색·분석·종목 매칭·검증 에이전트 5종 |
 | `skills/` | 발견·요약·태깅·시사점·매칭·병합·원문 검증·렌더 스킬 8종 |
 | `config/` | 환경별 설정 예시(`.local.md`는 git 제외) |
+| `profiles/` | 출처별 예시 프로필(중앙은행 이슈노트, 산업 브리프) — 복사해서 시작 |
 | `schemas/dataset.schema.json` | 데이터 원본 JSON Schema |
 | `scripts/` | 의존성 없는 검증기·빌더 |
 | `templates/` | 안전 렌더 대시보드 템플릿(`dashboard.src.html`)과 샘플 빌드 |
@@ -68,8 +72,9 @@ python tests/render_check.py                                         # (선택) 
 | `docs/guardrails.md` | 절대 규칙, 인젝션 방어, 무인 실행 원칙 |
 | `docs/design-system.md` | 페이지 계약, 토큰, 안전 렌더 |
 | `docs/connectors.md` | 커넥터 역할 매핑과 무인 환경 주의 |
+| `docs/reuse-guide.md` | 다른 기관·시장에 재사용하는 방법과 확인 항목 |
 | `docs/lessons-from-prototype.md` | 프로토타입 코드 리뷰에서 얻은 교훈 8가지 |
-| `examples/` | 가상 샘플 데이터, 중앙은행 출처 설정 예시 |
+| `examples/` | 가상 샘플 데이터 2종(시장·호수 형식이 다름) |
 | `tests/` | 검증기·빌더 단위 테스트, 렌더 검사 |
 
 ## 설계 원칙

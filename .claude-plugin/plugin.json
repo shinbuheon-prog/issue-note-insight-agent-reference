@@ -1,6 +1,6 @@
 {
   "name": "issue-note-insight",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "연구기관 이슈노트를 주제별로 요약하고 방향성·투자 시계열·관심 종목(국내→미국→일본)과 매칭 이유를 붙여 대시보드로 갱신하는 에이전트·스킬 세트",
   "keywords": [
     "issue-note",

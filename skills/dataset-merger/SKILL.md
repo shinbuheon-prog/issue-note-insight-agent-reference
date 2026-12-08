@@ -17,7 +17,7 @@ description: 신규 항목을 데이터 원본(JSON)에 병합한다. "데이터
 6. 변경 요약: 추가 N건 / 건너뜀 N건 / 교체 N건.
 
 # 불변식
-`id`·`issueNo` 유일 · `category`는 사전 키 또는 `other` · `risk`·`thesis` 비어 있지 않음 · 모든 watchlist 항목에 `reason` · `sourceUrl`은 `https://`
+`id`·`issueNo` 유일 · `issueNo`는 `meta.issuePattern`(기본 `^\d{4}-\d+$`)과 일치 · `watchlist` 키는 `meta.markets`(기본 kr·us·jp)와 일치 · `category`는 사전 키 또는 `other` · `risk`·`thesis` 비어 있지 않음 · 모든 watchlist 항목에 `reason` · `sourceUrl`은 `https://`
 
 # 예시
 - 신규 0건 → `lastChecked`만 오늘로, `lastUpdated`는 그대로. 파일 diff는 한 줄.
