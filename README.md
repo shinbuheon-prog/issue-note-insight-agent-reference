@@ -1,4 +1,4 @@
-# shinbuheon-prog-issue-note-insight-agent-reference
+# issue-note-insight-agent-reference
 
 연구기관이 발행하는 **이슈노트를 주제별로 요약하고, 방향성·투자 시계열·인과 논리·반대 시나리오와 함께 관심 종목(국내 → 미국 → 일본)을 매칭 이유와 붙여 대시보드로 갱신하는 AI 에이전트·스킬 구조의 레퍼런스 설계**입니다.
 코드 저장소라기보다 설계 문서와 프롬프트 템플릿 모음이며, 검증용 스크립트 두 개가 들어 있습니다. 예시의 기관·수치·종목은 모두 가상입니다.
@@ -30,7 +30,7 @@ flowchart LR
 
 ### A. 플러그인으로 쓰기
 ```
-/plugin marketplace add shinbuheon-prog/shinbuheon-prog-issue-note-insight-agent-reference
+/plugin marketplace add shinbuheon-prog/issue-note-insight-agent-reference
 /plugin install issue-note-insight@issue-note-insight-marketplace
 ```
 1. `config/issue-note.example.md`를 작업 폴더의 `.claude/issue-note.local.md`로 복사해 출처·카테고리·시장 순서·데이터 원본 위치를 채운다.
