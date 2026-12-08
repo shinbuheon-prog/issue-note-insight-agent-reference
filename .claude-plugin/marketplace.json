@@ -1,0 +1,11 @@
+{
+  "name": "issue-note-insight-marketplace",
+  "owner": { "name": "shinbuheon-prog" },
+  "plugins": [
+    {
+      "name": "issue-note-insight",
+      "source": "./",
+      "description": "이슈노트 인사이트 대시보드 에이전트·스킬 세트"
+    }
+  ]
+}

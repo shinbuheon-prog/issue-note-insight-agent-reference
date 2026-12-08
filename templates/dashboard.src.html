@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이슈노트 인사이트 (샘플)</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --bg-raised:#fff; --bg-sunken:#eaecf0;
+    --ink:#1c2430; --ink-soft:#545e6e; --ink-faint:#8993a4; --line:#dde1e8;
+    --accent:#1f4d6b; --accent-soft:#e4edf1; --accent-ink:#16374b;
+    --warn:#a8631f; --warn-soft:#f5e9db; --good:#2f6d4f; --good-soft:#e1efe6;
+    --slot-a:#2f5f8a; --slot-a-soft:#e2ebf3; --slot-b:#6b4a9c; --slot-b-soft:#ece5f4;
+    --slot-c:#a8631f; --slot-c-soft:#f5e9db; --slot-d:#1f7a72; --slot-d-soft:#dcefec;
+    --slot-e:#3d7a3a; --slot-e-soft:#e2efe0; --slot-f:#a13a5a; --slot-f-soft:#f6e3ea;
+    --slot-g:#45566b; --slot-g-soft:#e6e9ee; --slot-h:#1c7d94; --slot-h-soft:#dcf0f4;
+    --shadow:0 1px 2px rgba(28,36,48,.06),0 8px 24px -12px rgba(28,36,48,.18);
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#14181f; --bg-raised:#1c222c; --bg-sunken:#10141a;
+    --ink:#e7eaf0; --ink-soft:#a7b0bf; --ink-faint:#6b7484; --line:#2a313d;
+    --accent:#6fa8c9; --accent-soft:#1e2f38; --accent-ink:#bcdcee;
+    --warn:#d69a5c; --warn-soft:#332a1c; --good:#7fbd9c; --good-soft:#1c2e24;
+    --slot-a:#7fa9cc; --slot-a-soft:#1c2733; --slot-b:#b09bd4; --slot-b-soft:#262033;
+    --slot-c:#d69a5c; --slot-c-soft:#33291c; --slot-d:#6cc2b7; --slot-d-soft:#17302c;
+    --slot-e:#8fcb8a; --slot-e-soft:#1e2e1c; --slot-f:#cf7d9c; --slot-f-soft:#2f1e26;
+    --slot-g:#a6b2c4; --slot-g-soft:#232a34; --slot-h:#6bc4d8; --slot-h-soft:#17282d;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;
+    font-family:"IBM Plex Sans KR","Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  h1,h2,h3{font-family:"Noto Serif KR","Pretendard",serif;margin:0;text-wrap:balance}
+  .num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  a{color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+  header.page{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--ink-faint);font-weight:600;margin-bottom:10px}
+  h1{font-size:clamp(26px,3.4vw,36px)}
+  .subtitle{color:var(--ink-soft);font-size:15px;margin-top:8px;max-width:62ch}
+  .meta-block{text-align:right;font-size:13px;color:var(--ink-faint)}
+  .disclaimer{background:var(--warn-soft);border:1px solid var(--warn);border-radius:10px;padding:12px 16px;font-size:13.5px;margin-bottom:32px}
+  .disclaimer strong{color:var(--warn)}
+  .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:36px}
+  .kpi{background:var(--bg-raised);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:12px;color:var(--ink-faint);letter-spacing:.06em}
+  .kpi .value{font-size:22px;font-weight:700;margin-top:6px}
+  .kpi .sub{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+  section.chart-block{background:var(--bg-raised);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:36px;box-shadow:var(--shadow)}
+  .chart-block h2{font-size:17px;margin-bottom:14px}
+  .bars{display:flex;align-items:flex-end;gap:18px;height:150px;overflow-x:auto;padding-bottom:4px}
+  .bar-col{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:84px;height:100%;justify-content:flex-end}
+  .bar-col .bar{width:40px;border-radius:6px 6px 3px 3px}
+  .bar-col .cat-label{font-size:11.5px;color:var(--ink-soft);text-align:center;line-height:1.3}
+  .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .filter-pill{border:1px solid var(--line);background:var(--bg-raised);color:var(--ink-soft);padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+  .filter-pill:hover{border-color:var(--accent);color:var(--ink)}
+  .filter-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .filter-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .note-list{display:flex;flex-direction:column;gap:16px}
+  .note-card{background:var(--bg-raised);border:1px solid var(--line);border-left:4px solid var(--ink-faint);border-radius:10px 14px 14px 10px;padding:22px 24px;box-shadow:var(--shadow)}
+  .note-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  .note-no{font-size:12px;color:var(--ink-faint)}
+  .note-title{font-size:18px;font-weight:700;font-family:"Noto Serif KR",serif;margin-top:2px}
+  .note-date{font-size:12.5px;color:var(--ink-faint);white-space:nowrap}
+  .topic-tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;margin-top:6px}
+  .note-summary{font-size:14.5px;margin:12px 0;max-width:78ch}
+  .signal-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+  .badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .badge-positive{background:var(--good-soft);color:var(--good)}
+  .badge-caution{background:var(--warn-soft);color:var(--warn)}
+  .badge-neutral{background:var(--bg-sunken);color:var(--ink-soft)}
+  .badge-horizon{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+  .implication{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin-top:6px}
+  .imp-label{font-size:11.5px;letter-spacing:.06em;color:var(--accent-ink);font-weight:700;margin-bottom:6px}
+  .implication p{margin:0;font-size:13.5px}
+  .risk-line{margin-top:10px;font-size:12.5px;color:var(--warn)}
+  .watch-table{margin-top:14px;width:100%;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+  th{text-align:left;font-size:11.5px;letter-spacing:.05em;color:var(--ink-faint);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .country-cell{font-weight:600;color:var(--ink-soft);white-space:nowrap}
+  .watch-items{display:flex;flex-direction:column;gap:7px}
+  .wname{font-weight:700;background:var(--bg-sunken);padding:2px 8px;border-radius:5px;margin-right:8px}
+  .wreason{font-size:12.5px;color:var(--ink-soft)}
+  .watch-empty{font-size:12.5px;color:var(--ink-faint);font-style:italic}
+  .source-link{font-size:12px;margin-top:14px;display:inline-block}
+  .empty-state{padding:40px;text-align:center;color:var(--ink-faint)}
+  footer.method{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;font-size:13px;color:var(--ink-soft)}
+  footer.method h3{font-size:14px;color:var(--ink);margin-bottom:8px}
+  @media (max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:720px){.meta-block{text-align:left}header.page{align-items:flex-start}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <div>
+      <div class="eyebrow">Research → Investment Signal</div>
+      <h1>이슈노트 인사이트</h1>
+      <p class="subtitle">연구기관 이슈노트를 주제별로 요약하고, 방향성·투자 시계열과 함께 국내·미국·일본 순으로 관심 종목·섹터와 매칭 이유를 정리합니다. (샘플 데이터)</p>
+    </div>
+    <div class="meta-block"><div id="metaUpdated">—</div><div id="metaChecked">—</div></div>
+  </header>
+
+  <div class="disclaimer"><strong>참고용 대시보드입니다.</strong> 방향성·관심 종목·매칭 이유는 이슈노트에 대한 예시적 해석이며, 기관의 공식 견해나 투자 자문이 아닙니다. 실제 투자 판단은 별도의 확인과 본인의 책임 하에 이루어져야 합니다.</div>
+
+  <div class="kpi-row" id="kpiRow"></div>
+  <section class="chart-block"><h2>주제별 발행 빈도</h2><div class="bars" id="chartBars"></div></section>
+  <div class="filter-row" id="filterRow" role="group" aria-label="주제 필터"></div>
+  <div class="note-list" id="noteList"></div>
+
+  <footer class="method">
+    <h3>이 대시보드가 만들어지는 방식</h3>
+    <ol>
+      <li>신규 발행분 탐색(시리즈 확인·중복 제거)</li>
+      <li>원문 요약과 주제 태깅</li>
+      <li>방향성·투자 시계열·인과 논리·반대 시나리오 작성</li>
+      <li>국내 → 미국 → 일본 순 종목·섹터 매칭(이유 포함)</li>
+      <li>원문 수치 대조 후 기존 주소에 새 버전으로 게시</li>
+    </ol>
+    <p><strong>알려진 한계:</strong> 목록 페이지가 스크립트로 렌더링되면 검색 기반 탐색이 불완전할 수 있어 색인 지연·저노출 게시물이 늦게 반영되거나 누락될 수 있습니다. 방향성·매칭 이유는 매 실행 새로 추론하며 고정 규칙이 아닙니다.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="note-data">__DATA__</script>
+<script>
+(function(){
+  // 모든 데이터 문자열은 esc()를 거친다. innerHTML에 원문을 그대로 넣지 않는다.
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function safeUrl(u){ return (typeof u === 'string' && /^https:\/\//i.test(u)) ? u : ''; }
+
+  var data = JSON.parse(document.getElementById('note-data').textContent);
+  var cats = data.categories || {};
+  // 알 수 없는 카테고리는 중립 슬롯(g)과 id 라벨로 렌더한다.
+  function catOf(id){ return cats[id] || { label: id || '기타', slot: 'g' }; }
+
+  function issueKey(n){
+    var p = String(n.issueNo).split('-');
+    return (parseInt(p[0],10) || 0) * 1000 + (parseInt(p[1],10) || 0);
+  }
+  var notes = (data.notes || []).slice().sort(function(a,b){ return issueKey(b) - issueKey(a); });
+
+  var DIR = {
+    positive:{label:'호재',cls:'badge-positive',stripe:'var(--good)'},
+    caution:{label:'주의',cls:'badge-caution',stripe:'var(--warn)'},
+    neutral:{label:'중립',cls:'badge-neutral',stripe:'var(--ink-faint)'}
+  };
+  var SLOTS = {a:1,b:1,c:1,d:1,e:1,f:1,g:1,h:1};
+  function slotOf(c){ return SLOTS[c.slot] ? c.slot : 'g'; }
+
+  var meta = data.meta || {};
+  document.getElementById('metaUpdated').textContent = '최근 반영 · ' + (meta.lastUpdated || '—');
+  document.getElementById('metaChecked').textContent = '마지막 확인 · ' + (meta.lastChecked || '—');
+
+  var catCounts = {}, dirCounts = {positive:0,caution:0,neutral:0}, watchTotal = 0;
+  notes.forEach(function(n){
+    catCounts[n.category] = (catCounts[n.category] || 0) + 1;
+    var d = (n.implication && n.implication.direction) || 'neutral';
+    dirCounts[d] = (dirCounts[d] || 0) + 1;
+    var w = n.watchlist || {};
+    watchTotal += (w.kr||[]).length + (w.us||[]).length + (w.jp||[]).length;
+  });
+  var range = notes.length ? ('제' + notes[notes.length-1].issueNo + ' ~ ' + notes[0].issueNo + '호') : '—';
+  var latestCat = notes.length ? catOf(notes[0].category).label + ' 최신' : '—';
+
+  document.getElementById('kpiRow').innerHTML =
+    '<div class="kpi"><div class="label">수집된 이슈노트</div><div class="value num">' + notes.length + '건</div><div class="sub">' + esc(range) + '</div></div>' +
+    '<div class="kpi"><div class="label">다룬 주제 수</div><div class="value num">' + Object.keys(catCounts).length + '개</div><div class="sub">' + esc(latestCat) + '</div></div>' +
+    '<div class="kpi"><div class="label">방향성 분포</div><div class="value" style="font-size:15px">호재 ' + dirCounts.positive + ' · 중립 ' + dirCounts.neutral + ' · 주의 ' + dirCounts.caution + '</div><div class="sub">이슈노트 개수 기준</div></div>' +
+    '<div class="kpi"><div class="label">관심 종목·섹터 매칭</div><div class="value num">' + watchTotal + '개</div><div class="sub">국내 → 미국 → 일본, 사유 포함</div></div>' +
+    '<div class="kpi"><div class="label">갱신 주기</div><div class="value" style="font-size:16px">' + esc(meta.cadence || '—') + '</div><div class="sub">마지막 확인 ' + esc(meta.lastChecked || '—') + '</div></div>';
+
+  var maxCount = Math.max.apply(null, Object.keys(catCounts).map(function(k){return catCounts[k];}).concat([1]));
+  var barsHtml = Object.keys(catCounts).map(function(key){
+    var c = catOf(key), n = catCounts[key], h = Math.round((n / maxCount) * 120) + 24;
+    return '<div class="bar-col"><span class="num"><b>' + n + '</b></span>' +
+      '<div class="bar" style="height:' + h + 'px;background:var(--slot-' + slotOf(c) + ')"></div>' +
+      '<span class="cat-label">' + esc(c.label) + '</span></div>';
+  }).join('');
+  document.getElementById('chartBars').innerHTML = barsHtml || '<div class="empty-state">데이터 없음</div>';
+
+  var filterHtml = '<button class="filter-pill active" data-filter="all">전체</button>' +
+    Object.keys(catCounts).map(function(key){
+      return '<button class="filter-pill" data-filter="' + esc(key) + '">' + esc(catOf(key).label) + '</button>';
+    }).join('');
+  document.getElementById('filterRow').innerHTML = filterHtml;
+
+  function watchItems(arr){
+    if (!arr || !arr.length) return '<span class="watch-empty">해당 없음</span>';
+    return '<div class="watch-items">' + arr.map(function(it){
+      return '<div><span class="wname">' + esc(it.name) + '</span><span class="wreason">' + esc(it.reason) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  document.getElementById('noteList').innerHTML = notes.map(function(n){
+    var c = catOf(n.category), s = slotOf(c);
+    var imp = n.implication || {}, dir = DIR[imp.direction] || DIR.neutral, w = n.watchlist || {};
+    var url = safeUrl(n.sourceUrl);
+    return '<article class="note-card" data-cat="' + esc(n.category) + '" style="border-left-color:' + dir.stripe + '">' +
+      '<div class="note-head"><div>' +
+        '<div class="note-no num">제' + esc(n.issueNo) + '호</div>' +
+        '<div class="note-title">' + esc(n.title) + '</div>' +
+        '<span class="topic-tag" style="background:var(--slot-' + s + '-soft);color:var(--slot-' + s + ')">' + esc(c.label) + '</span>' +
+      '</div><div class="note-date">발행 · ' + esc(n.dateLabel) + '</div></div>' +
+      '<p class="note-summary">' + esc(n.summary) + '</p>' +
+      '<div class="signal-row"><span class="badge ' + dir.cls + '">' + dir.label + '</span><span class="badge badge-horizon">⏱ ' + esc(imp.horizon || '—') + '</span></div>' +
+      '<div class="implication"><div class="imp-label">투자 시사점</div><p>' + esc(imp.thesis) + '</p>' +
+        (imp.risk ? '<div class="risk-line">▲ ' + esc(imp.risk) + '</div>' : '') + '</div>' +
+      '<div class="watch-table"><table><thead><tr><th>국가</th><th>관심 종목·섹터 및 매칭 이유</th></tr></thead><tbody>' +
+        '<tr><td class="country-cell">🇰🇷 국내</td><td>' + watchItems(w.kr) + '</td></tr>' +
+        '<tr><td class="country-cell">🇺🇸 미국</td><td>' + watchItems(w.us) + '</td></tr>' +
+        '<tr><td class="country-cell">🇯🇵 일본</td><td>' + watchItems(w.jp) + '</td></tr>' +
+      '</tbody></table></div>' +
+      (url ? '<a class="source-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : '') +
+    '</article>';
+  }).join('') || '<div class="empty-state">수집된 이슈노트가 없습니다</div>';
+
+  document.querySelectorAll('.filter-pill').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.filter-pill').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      document.querySelectorAll('.note-card').forEach(function(card){
+        card.style.display = (f === 'all' || card.getAttribute('data-cat') === f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
