@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- 공개 정리: README 영문 요약·상태와 한계, SECURITY.md, CONTRIBUTING.md
+
 ## 0.2.0
 - 재사용 구조: `meta.markets`(시장 목록·순서)와 `meta.issuePattern`(호수 정규식)을 데이터·검증기·대시보드에 도입
 - `profiles/` 예시 프로필 2종, `docs/reuse-guide.md`, 두 번째 샘플 데이터(미국→한국, `IR-` 호수)

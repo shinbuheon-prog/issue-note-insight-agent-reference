@@ -1,5 +1,14 @@
 # issue-note-insight-agent-reference
 
+> **English summary** — A reference design (agents + skills + data contracts + a safe-render dashboard template) for turning research-institution issue notes into an investment-signal dashboard: summarize → tag → implication (direction, horizon, thesis, counter-scenario) → watchlist matching with a reason per item → source verification → publish. Source, categories, markets and issue-number format are configurable. **Not investment advice.** Reference design; the plugin install path has not been exercised against a live source.
+
+## 상태와 한계
+- **레퍼런스 설계**입니다. 검증기·빌더·렌더 검사(`scripts/`, `tests/`)는 가상 샘플 데이터로 테스트했지만, 실제 기관 사이트를 대상으로 `/issue-note`를 끝까지 돌려 본 것은 아닙니다. 플러그인 설치 경로도 실제 환경에서 확인되지 않았습니다.
+- 신규 발행분 탐색은 검색 기반이라 색인 지연·저노출 게시물을 놓칠 수 있습니다(`docs/guardrails.md`).
+- 요약·방향성·관심 종목은 모델의 해석입니다. 원문 대조 단계(`source-verifier`)를 거치도록 설계했지만 사람의 최종 확인을 대신하지 않습니다.
+- **투자 자문이 아닙니다.** 종목·섹터는 "관심 가질 후보"이며 매수·매도 권유가 아닙니다.
+- 문의와 개선 제안은 `CONTRIBUTING.md`, 보안 신고는 `SECURITY.md`를 따르세요.
+
 연구기관이 발행하는 **이슈노트를 주제별로 요약하고, 방향성·투자 시계열·인과 논리·반대 시나리오와 함께 관심 종목(국내 → 미국 → 일본)을 매칭 이유와 붙여 대시보드로 갱신하는 AI 에이전트·스킬 구조의 레퍼런스 설계**입니다.
 코드 저장소라기보다 설계 문서와 프롬프트 템플릿 모음이며, 검증용 스크립트 두 개가 들어 있습니다. 예시의 기관·수치·종목은 모두 가상입니다.
 
